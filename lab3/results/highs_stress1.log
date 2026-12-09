@@ -1,0 +1,96 @@
+MIP has 1440 rows; 1360 cols; 12810 nonzeros; 1280 integer variables (956 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 6e+00]
+  Cost    [1e+00, 5e+00]
+  Bound   [1e+00, 6e+00] (continuous)
+  Bound   [1e+00, 1e+00] (non-continuous)
+  RHS     [1e+00, 6e+00]
+Presolving model
+1440 rows, 1360 cols, 12810 nonzeros 0s
+1288 rows, 1076 cols, 9888 nonzeros 0s
+1288 rows, 1076 cols, 10288 nonzeros 0s
+Presolve reductions: rows 1288(-152); columns 1076(-284); nonzeros 10288(-2522) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   1288 rows
+   1076 cols (956 binary, 40 integer, 0 implied int., 80 continuous, 0 domain fixed)
+   10288 nonzeros
+   Thread count: 12 available cores, 12 logical processors, using up to 12 workers across 12 threads.
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            1256               Large        0      0      0         0     0.0s
+         0       0         0   0.00%   148.8928571     1256              88.15%        0      0      2      1309     0.1s
+
+2.5% inactive integer columns, restarting
+Model after restart has 1263 rows, 1051 cols (931 bin., 40 int., 0 impl., 80 cont., 0 dom.fix.), and 9372 nonzeros
+
+         0       0         0   0.00%   150.1056278     1256              88.05%      180      0      0     27174     3.6s
+         0       0         0   0.00%   150.1056278     1256              88.05%      180     84      3     28863     3.7s
+
+Symmetry detection completed in 0.0s
+Found 1 full orbitope(s) acting on 48 columns
+
+ T     795     782        44   0.00%   151             320               52.81%     7476    394      8    390026     8.8s
+ T     795     782        44   0.00%   151             315               52.06%     7476    394      8    390026     8.8s
+ L    3052    2562       221   0.00%   151             275               45.09%     9749    609    427    934617    14.7s
+ L    3052    2481       221   0.00%   151             260               41.92%     9749    609    427    934617    14.7s
+ L    3052    2446       221   0.00%   151             255               40.78%     9749    609    427    934617    14.7s
+ L    3052    2365       221   0.00%   151             248               39.11%     9749    609    427    934617    14.7s
+ L    4264    2892       434   0.00%   151             237               36.29%     9381    564   1989     1374k    19.7s
+ L    4264    1999       434   0.00%   151             191               20.94%     9381    564   1989     1374k    19.7s
+ L    5482    2436       781   0.00%   151             189               20.11%     9290    607   4257     1832k    27.5s
+
+Restarting search from the root node
+Model after restart has 1263 rows, 1051 cols (931 bin., 40 int., 0 impl., 80 cont., 0 dom.fix.), and 9372 nonzeros
+
+      7903       0         0   0.00%   151             189               20.11%      445      0      0     2271k    31.4s
+      7903       0         0   0.00%   159.9901961     189               15.35%      445    169      5     2274k    31.5s
+
+Symmetry detection completed in 0.0s
+Found 1 full orbitope(s) acting on 48 columns
+
+ L   11978    1071      1159   0.00%   161             185               12.97%     6154    430   7012     3216k    43.3s
+ L   12992     976      1498   0.03%   161             179               10.06%     7445    383  10262     3615k    48.6s
+ L   12992     306      1498   3.90%   161             168                4.17%     7445    383  10262     3615k    48.6s
+     13844     221      1899  27.50%   161             168                4.17%     4710    545   8083     3816k    54.1s
+     15041      28      2475  66.08%   163             168                2.98%     3180    381   5431     3989k    59.6s
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+     15072       0      2501 100.00%   168             168                0.00%     3386    381   5622     4006k    60.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      168
+  Dual bound        168
+  Gap               0%
+  P-D integral      18.07
+  Solution status   feasible
+                    168 (objective)
+                    2.19131379708e-11 (integrality violation)
+  Timing            59.98
+                    0.71 (Presolve)
+                        MIP    time [calls] = 0.01 [1]
+                        subMIP time [calls] = 0.70 [88]
+                    59.26 (Solve)
+                        MIP    time [calls] = 45.62 [1]
+                        subMIP time [calls] = 13.64 [57]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [88]
+  Max sub-MIP depth 14
+  Nodes             15072
+  Repair LPs        0
+  LP iterations     4006212
+                    381357 (strong br.)
+                    715397 (separation)
+                    1197776 (heuristics)

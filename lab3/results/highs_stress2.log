@@ -1,0 +1,49 @@
+MIP has 1440 rows; 1360 cols; 12810 nonzeros; 1280 integer variables (920 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 6e+00]
+  Cost    [1e+00, 5e+00]
+  Bound   [1e+00, 6e+00] (continuous)
+  Bound   [1e+00, 1e+00] (non-continuous)
+  RHS     [1e+00, 6e+00]
+Presolving model
+1440 rows, 1360 cols, 12810 nonzeros 0s
+1274 rows, 1040 cols, 9526 nonzeros 0s
+1274 rows, 1040 cols, 9918 nonzeros 0s
+Presolve reductions: rows 1274(-166); columns 1040(-320); nonzeros 9918(-2892) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   1274 rows
+   1040 cols (920 binary, 40 integer, 0 implied int., 80 continuous, 0 domain fixed)
+   9918 nonzeros
+   Thread count: 12 available cores, 12 logical processors, using up to 12 workers across 12 threads.
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
+         1       0         1 100.00%   inf             inf                  inf        0      0      0      1212     0.1s
+
+Solving report
+  Status            Infeasible
+  Primal bound      inf
+  Dual bound        inf
+  Gap               inf
+  P-D integral      0.06
+  Solution status   -
+  Timing            0.06
+                    0.01 (Presolve)
+                    0.05 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0
+  LP iterations     1212
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)

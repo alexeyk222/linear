@@ -1,0 +1,73 @@
+[
+  {
+    "M": "tight",
+    "status": "Optimal",
+    "objective": 104.0,
+    "dual_bound": 104.0,
+    "lp_objective": 89.0,
+    "nodes": 32781,
+    "seconds": 57.21612270900005,
+    "check_ok": true,
+    "objective_recomputed": 104.0,
+    "max_int_viol": 0.0,
+    "violations": []
+  },
+  {
+    "M": 6.0,
+    "status": "Optimal",
+    "objective": 104.0,
+    "dual_bound": 104.0,
+    "lp_objective": 60.0,
+    "nodes": 25096,
+    "seconds": 60.111156999999366,
+    "check_ok": true,
+    "objective_recomputed": 104.0,
+    "max_int_viol": 4.218847493575595e-15,
+    "violations": []
+  },
+  {
+    "M": 100.0,
+    "status": "Time limit reached",
+    "objective": 104.00000000001144,
+    "dual_bound": 103.00000000000023,
+    "lp_objective": 5.48,
+    "nodes": 63308,
+    "seconds": 120.03362479200223,
+    "check_ok": true,
+    "objective_recomputed": 104.0,
+    "max_int_viol": 6.771028182583905e-12,
+    "violations": []
+  },
+  {
+    "M": 10000.0,
+    "status": "Time limit reached",
+    "objective": 104.0,
+    "dual_bound": 103.00000000000013,
+    "lp_objective": 2.0347999999999993,
+    "nodes": 68331,
+    "seconds": 120.01431216700075,
+    "check_ok": true,
+    "objective_recomputed": 104.0,
+    "max_int_viol": 1.1102230246251565e-15,
+    "violations": []
+  },
+  {
+    "M": 1000000.0,
+    "status": "Time limit reached",
+    "objective": 103.000001,
+    "dual_bound": 102.00000000000004,
+    "lp_objective": 2.000348,
+    "nodes": 14301,
+    "seconds": 120.01927499999874,
+    "check_ok": false,
+    "objective_recomputed": 108.0,
+    "max_int_viol": 9.99999998696488e-07,
+    "violations": [
+      {
+        "kind": "w_semantics",
+        "detail": "G6 Чт: w=-0, окон 1",
+        "amount": 1.0
+      }
+    ]
+  }
+]

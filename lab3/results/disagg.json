@@ -1,0 +1,22 @@
+{
+  "tag": "disagg",
+  "status": "Optimal",
+  "objective": 104.00000000000166,
+  "dual_bound": 104.00000000000165,
+  "mip_gap": 0.0,
+  "nodes": 32318,
+  "seconds": 57.1557459579999,
+  "lp_status": "Optimal",
+  "lp_objective": 89.00000000000001,
+  "lp_seconds": 0.04002779100119369,
+  "n_bin": 1280,
+  "n_cols": 1360,
+  "n_rows": 1680,
+  "check_ok": true,
+  "violations": [],
+  "objective_recomputed": 104.0,
+  "windows": 0,
+  "study_days": 33,
+  "late": 5.0,
+  "max_int_viol": 1.52513557338807e-11
+}

@@ -1,0 +1,27 @@
+{
+  "days": [
+    "Пн",
+    "Вт",
+    "Ср",
+    "Чт",
+    "Пт"
+  ],
+  "slots": 6,
+  "rooms_total": 6,
+  "rooms_lab": 2,
+  "max_per_day": 4,
+  "min_per_day": 2,
+  "w_window": 5.0,
+  "w_day": 3.0,
+  "w_late": {
+    "5": 1.0,
+    "6": 2.0
+  },
+  "seed": 10102,
+  "variant": 8,
+  "units": {
+    "hours": "пар в неделю",
+    "rooms": "аудиторий",
+    "weights": "штрафные баллы"
+  }
+}

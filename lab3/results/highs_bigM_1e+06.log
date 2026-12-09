@@ -1,0 +1,104 @@
+MIP has 1480 rows; 1360 cols; 14210 nonzeros; 1280 integer variables (956 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+06]
+  Cost    [1e+00, 5e+00]
+  Bound   [1e+00, 6e+00] (continuous)
+  Bound   [1e+00, 1e+00] (non-continuous)
+  RHS     [1e+00, 1e+06]
+WARNING: Problem has some excessively large bounds on constraints
+WARNING:    Consider scaling the    bounds by 1e-1, or setting the user_bound_scale option to -1
+WARNING: Problem is badly scaled, which may compromise the speed, accuracy and reliability of solvers in HiGHS
+Presolving model
+1480 rows, 1360 cols, 14210 nonzeros 0s
+1368 rows, 1076 cols, 11404 nonzeros 0s
+Presolve reductions: rows 1368(-112); columns 1076(-284); nonzeros 11404(-2806) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   1368 rows
+   1076 cols (956 binary, 40 integer, 0 implied int., 80 continuous, 0 domain fixed)
+   11404 nonzeros
+   Thread count: 12 available cores, 12 logical processors, using up to 12 workers across 12 threads.
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            1129               Large        0      0      0         0     0.0s
+         0       0         0   0.00%   100.8181818     1129              91.07%        0      0      2      1316     0.1s
+
+Symmetry detection completed in 0.0s
+Found 1 full orbitope(s) acting on 48 columns
+
+WARNING: Solution with objective 173 has untransformed violations: variable bound = 0; constraint bound = 2.508e-05; integrality = 1e-06
+ T    1958    1367       252   0.00%   102             197               48.22%      554     25     94    214891     4.4s
+ T    1958    1338       252   0.00%   102             189               46.03%      554     25     94    214891     4.4s
+ T    1958    1335       252   0.00%   102             187               45.45%      554     25     94    214891     4.4s
+ T    1958    1324       252   0.00%   102             184               44.57%      554     25     94    214891     4.4s
+ T    1958    1308       252   0.00%   102             182               43.96%      554     25     94    214891     4.4s
+ T    1958    1244       252   0.00%   102             168               39.29%      554     25     94    214891     4.4s
+ T    1958    1161       252   0.00%   102             155.000001        34.19%      554     25     94    214891     4.4s
+ T    1958    1103       252   0.00%   102             149.000001        31.54%      554     25     94    214891     4.4s
+ L    3164    1457       622   0.00%   102             146               30.14%      761     32   3203    393275     6.3s
+ L    3164    1281       622   0.00%   102             134               23.88%      761     32   3203    393275     6.3s
+ L    3164    1205       622   0.00%   102             130.000002        21.54%      761     32   3203    393275     6.3s
+ L    3164    1059       622   0.00%   102             121.000002        15.70%      761     32   3203    393275     6.3s
+ L    4372    1194      1063   0.00%   102             117               12.82%      857     38   7275    555358     9.0s
+ L    4372    1065      1063   0.00%   102             113                9.73%      857     38   7275    555358     9.0s
+ L    4372     965      1063   0.05%   102             111                8.11%      857     38   7275    555358     9.0s
+ L    4372     801      1063   0.83%   102             108                5.56%      857     38   7275    555358     9.0s
+ L    5583     816      1530   0.86%   102             106.000001         3.77%      976     24  13286    818426    14.2s
+      8072    1249      2498   0.86%   102             106.000001         3.77%     1201     35  28814     1493k    28.4s
+
+Restarting search from the root node
+Model after restart has 1318 rows, 1011 cols (931 bin., 0 int., 0 impl., 80 cont., 0 dom.fix.), and 9844 nonzeros
+
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+      8072       0         0   0.00%   102             106.000001         3.77%       35      0      0     1493k    28.4s
+      8072       0         0   0.00%   102             106.000001         3.77%       35      8      4     1493k    28.4s
+
+Symmetry detection completed in 0.0s
+Found 1 full orbitope(s) acting on 48 columns
+
+      8431     285        62   0.06%   102             106.000001         3.77%      696     59    603     1590k    36.4s
+      9641     470       539   0.06%   102             106.000001         3.77%      815     40   6240     1756k    66.8s
+     10852     691       998   0.06%   102             106.000001         3.77%      909     43  12436     1941k    73.0s
+ L   12158     679      1561   0.06%   102             105.000001         2.86%      909     49  12436     2459k    86.8s
+ L   12158     505      1561   0.06%   102             104.0000023        1.92%      909     49  12436     2459k    86.8s
+     13331     591      2076   0.06%   102             104.0000023        1.92%     1162     51  24540     2909k   106.3s
+ L   14301     319      2499   1.58%   102             103.000001         0.97%     1162     55  24540     3398k   120.0s
+     14301     319      2499   1.58%   102             103.000001         0.97%     1162     55  24540     3398k   120.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      103.000001
+  Dual bound        102
+  Gap               0.971%
+  P-D integral      8.71
+  Solution status   feasible
+                    103.000001 (objective)
+                    9.99999998696e-07 (integrality violation)
+  Timing            120.01
+                    0.46 (Presolve)
+                        MIP    time [calls] = 0.01 [1]
+                        subMIP time [calls] = 0.45 [89]
+                    119.54 (Solve)
+                        MIP    time [calls] = 112.32 [1]
+                        subMIP time [calls] = 7.22 [40]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [89]
+  Max sub-MIP depth 10
+  Nodes             14301
+  Repair LPs        11 (6 feasible; 0 iterations)
+  LP iterations     3398991
+                    245228 (strong br.)
+                    80598 (separation)
+                    1175777 (heuristics)

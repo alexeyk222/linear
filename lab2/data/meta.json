@@ -1,0 +1,9 @@
+{
+  "seed": 10102,
+  "variant": 8,
+  "units": {
+    "flow": "т/нед",
+    "cost": "руб/т",
+    "supply/demand/capacity": "т/нед"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "greedy_cost": 310080.0,
+  "unmet": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    17.0
+  ],
+  "time_s": 0.0004988330001651775,
+  "repaired_cost": 329340.0,
+  "repair_paths": 2,
+  "repair_time_s": 6.137500167824328e-05,
+  "repaired_feasible": true,
+  "lp_cost": 326930.0,
+  "lp_time_s": 0.006315790997177828
+}

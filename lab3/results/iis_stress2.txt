@@ -1,0 +1,4 @@
+hours[G6-C5]
+once[G6-C5,1]
+once[G6-C5,2]
+once[G6-C5,3]

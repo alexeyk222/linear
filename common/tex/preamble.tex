@@ -1,0 +1,21 @@
+% Общая преамбула отчётов по ЛР. Компилировать XeLaTeX (tectonic).
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{PT Serif}}}
+\usepackage[russian]{babel}
+\usepackage[a4paper,left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{array,booktabs,longtable}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{caption}
+\captionsetup{font=small,labelsep=period}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist{nosep,leftmargin=*}
+\newcommand{\student}{Андреев Алексей Сергеевич}
+\newcommand{\group}{Б24-517}
+\newcommand{\code}[1]{\texttt{#1}}
+\emergencystretch=2.5em
+\sloppy

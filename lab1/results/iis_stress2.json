@@ -1,0 +1,32 @@
+{
+  "iis_rows": [
+    [
+      "mat[M1]",
+      "upper"
+    ],
+    [
+      "demand[P1]",
+      "lower"
+    ],
+    [
+      "demand[P2]",
+      "lower"
+    ],
+    [
+      "demand[P3]",
+      "lower"
+    ],
+    [
+      "demand[P4]",
+      "lower"
+    ]
+  ],
+  "iis_cols": 42,
+  "elastic_total_shortfall": 403.3018867924527,
+  "elastic_by_product": {
+    "P1": 0.0,
+    "P2": 0.0,
+    "P3": 403.3018867924527,
+    "P4": 0.0
+  }
+}

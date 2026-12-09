@@ -1,0 +1,8 @@
+{
+  "dual_objective": 326930.0,
+  "primal_objective": 326930.0,
+  "gap": 0.0,
+  "alpha_nonpositive": true,
+  "cs_arcs_ok": true,
+  "cs_supply_ok": true
+}

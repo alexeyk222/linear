@@ -1,0 +1,15 @@
+{
+  "unplaced": 0,
+  "moved": 6,
+  "seconds": 0.016941582998697413,
+  "check": {
+    "ok": true,
+    "violations": [],
+    "max_integrality_violation": 0.0,
+    "objective_recomputed": 197.0,
+    "windows": 14,
+    "study_days": 36,
+    "late_penalty": 19.0,
+    "pairs": 116
+  }
+}

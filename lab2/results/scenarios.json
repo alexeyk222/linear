@@ -1,0 +1,95 @@
+[
+  {
+    "scenario": "base",
+    "title": "Базовый",
+    "status": "Optimal",
+    "cost": 326930.0,
+    "maxflow": 602.0,
+    "total_demand": 602.0,
+    "check_ok": true,
+    "max_violation": 0.0,
+    "cost_recomputed": 326930.0,
+    "changed_arcs": 0,
+    "saturated": 6
+  },
+  {
+    "scenario": "overload",
+    "title": "Перегрузка: $u$ дуги A1$\\to$B6 уменьшена вдвое",
+    "status": "Optimal",
+    "cost": 338505.0,
+    "maxflow": 602.0,
+    "total_demand": 602.0,
+    "check_ok": true,
+    "max_violation": 0.0,
+    "cost_recomputed": 338505.0,
+    "changed_arcs": 9,
+    "saturated": 7
+  },
+  {
+    "scenario": "failure",
+    "title": "Отказ дуги A1$\\to$B6",
+    "status": "Optimal",
+    "cost": 356180.0,
+    "maxflow": 602.0,
+    "total_demand": 602.0,
+    "check_ok": true,
+    "max_violation": 0.0,
+    "cost_recomputed": 356180.0,
+    "changed_arcs": 13,
+    "saturated": 5
+  },
+  {
+    "scenario": "demand",
+    "title": "Дефицитный: спрос $+20\\,\\%$",
+    "status": "Optimal",
+    "cost": 440729.99999999994,
+    "maxflow": 722.3999999999999,
+    "total_demand": 722.4,
+    "check_ok": true,
+    "max_violation": 0.0,
+    "cost_recomputed": 440729.99999999994,
+    "changed_arcs": 13,
+    "saturated": 8
+  },
+  {
+    "scenario": "stress",
+    "title": "Стрессовый: спрос $+20\\,\\%$ и отказ дуг A1$\\to$B6, A4$\\to$B5",
+    "status": "Infeasible",
+    "cost": null,
+    "maxflow": 675.5999999999999,
+    "total_demand": 722.4,
+    "elastic_shortage": 46.79999999999997,
+    "elastic_cost": 467177.999815,
+    "check_ok": true,
+    "max_violation": 0.0,
+    "cost_recomputed": 467177.999815,
+    "shortage_by_store": {
+      "B1": 0.0,
+      "B2": 0.0,
+      "B3": 0.0,
+      "B4": 0.0,
+      "B5": 0.0,
+      "B6": 46.80000009999998
+    },
+    "cut_side": [
+      "A1",
+      "A4",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "cut_arcs": [
+      "A1->B4",
+      "A1->B5",
+      "A1->B6",
+      "A4->B4",
+      "A4->B5",
+      "A4->B6",
+      "B1->t",
+      "B2->t",
+      "B3->t",
+      "s->A2",
+      "s->A3"
+    ]
+  }
+]
