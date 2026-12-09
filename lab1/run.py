@@ -339,6 +339,13 @@ def main() -> None:
     M["RoundLoss"] = num(100 * (r.objective - objr) / r.objective, 3)
     M["RoundOk"] = "выполнены" if dfr.ok.all() else "нарушены: " + ", ".join(dfr[~dfr.ok].constraint)
 
+    # загрузка линии L2 за сутки (часы работы / фонд времени)
+    li = d.lines.index("L2")
+    used = sum(v / (d.rate[l, p] * d.eff[s_]) for (l, s_, p), v in zip(cols, r.x) if l == li)
+    M["LTwoUsed"] = num(used, 2)
+    M["LTwoFund"] = num(float(d.hours[li].sum()), 1)
+    M["LTwoLoad"] = num(100 * used / d.hours[li].sum(), 1)
+
     # ---------- таблицы исходных данных ----------
     rows = []
     for l, ln in enumerate(d0.lines):

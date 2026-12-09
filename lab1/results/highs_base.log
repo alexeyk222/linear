@@ -21,4 +21,4 @@ Model status        : Optimal
 Simplex   iterations: 35
 Objective value     :  4.0499692704e+06
 P-D objective error :  0.0000000000e+00
-HiGHS run time      :          0.01
+HiGHS run time      :          0.00

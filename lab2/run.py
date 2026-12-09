@@ -263,6 +263,18 @@ def main() -> None:
                          "reduced": Dred[i, j], "dz_plus1": vals[0] - r0.objective,
                          "dz_minus1": vals[1] - r0.objective})
     bott = pd.DataFrame(bott).sort_values("reduced")
+    # перераспределение потоков при +1 т лимита самой ценной дуги
+    ib, jb = min(((i, j) for (i, j) in E if X0[i, j] > 1e-9 and X0[i, j] >= d0.cap[i, j] - 1e-7),
+                 key=lambda e: Dred[e])
+    dd = d0.copy(); dd.cap[ib, jb] += 1
+    X1 = solve(build(dd), options=OPTS).x.reshape(X0.shape)
+    parts = []
+    for (i, j) in E:
+        dv = X1[i, j] - X0[i, j]
+        if abs(dv) > 1e-9:
+            parts.append(f"{d0.W[i]}$\\to${d0.S[j]} ({'+' if dv > 0 else '$-$'}{abs(dv):.0f} т, {d0.cost[i, j]:.0f} руб/т)")
+    M["BestArc"] = f"{d0.W[ib]}$\\to${d0.S[jb]}"
+    M["BestCycle"] = ", ".join(parts)
     bott.to_csv(RES / "bottlenecks.csv", index=False)
     rows = [[t.arc.replace("->", r"$\to$"), num(t.flow, 0), num(t.cost, 0), num(t.reduced, 0),
              num(t.dz_plus1, 0, sign=True), num(t.dz_minus1, 0, sign=True)] for t in bott.itertuples()]
@@ -322,6 +334,7 @@ def main() -> None:
             if key == "failure":
                 draw(d, Xk, RES / "network_failure.pdf", f"План после отказа дуги {hot[0]}→{hot[1]}, т/нед", closed=hot)
             if key == "demand":
+                M["SatDem"] = str(row["saturated"])
                 draw(d, Xk, RES / "network_demand.pdf", "План при росте спроса на 20 %, т/нед")
                 potk = r.row_dual
                 M["DemPotMax"] = num(float(np.max(potk[len(d.W):])), 0)

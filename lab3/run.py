@@ -113,37 +113,75 @@ def greedy_eval(d: Data, tag: str, ov: dict):
     return {"unplaced": unplaced, "moved": moved, "seconds": sec, "check": res}
 
 
-def write_scaling_table(sc: pd.DataFrame, path: Path) -> None:
+SCALE_SIZES = [6, 8, 12, 16, 20]
+
+
+def greedy_scale(dn: Data) -> dict:
+    """Жадное расписание для эксперимента с масштабом и проверка его допустимости.
+
+    По построению эвристика соблюдает накладки, аудитории, доступность и не более 4 пар в день.
+    Отдельно проверяются условия, которые она может нарушить: все ли пары поставлены
+    и нет ли учебных дней с одной парой. Цена считается только для допустимого плана.
+    """
+    gsched, gun, gmv, gsec = greedy.run(dn)
+    gobj, single = 0.0, []
+    for g in range(len(dn.groups)):
+        for dd in range(len(dn.days)):
+            sl = [t for k, ddd, t in gsched if dn.courses.group[k] == dn.groups[g] and ddd == dd]
+            gobj += greedy.day_cost(sl, dn)
+            if 0 < len(sl) < dn.min_per_day:
+                single.append(f"{dn.groups[g]} {dn.days[dd]}")
+    feasible = gun == 0 and not single
+    return {"greedy": gobj if feasible else np.nan, "greedy_feasible": feasible, "greedy_unplaced": gun,
+            "greedy_single_days": "; ".join(single), "greedy_seconds": gsec}
+
+
+def scale_outputs(sc: pd.DataFrame) -> None:
     rows = []
-    for row in sc.itertuples():
-        greedy_cost = num(row.greedy, 0) if row.greedy_unplaced == row.greedy_short_days == 0 else "---"
-        lp_gap = num(100 * (row.objective - row.lp) / row.objective, 1) if row.objective else "---"
-        rows.append([str(row.groups), str(row.binaries), str(row.rows),
-                     row.status.replace("Time limit reached", "time limit").lower(),
-                     num(row.objective, 0), num(row.dual_bound, 1), num(100 * row.mip_gap, 1),
-                     num(row.lp, 2), lp_gap, num(row.seconds, 1), greedy_cost])
-    table(path, ["Групп", "Бинарн.", "Строк", "Статус", "MILP", "Нижн. гр.", "Зазор B\\&B, \\%",
-                 "LP", "Разн. с LP, \\%", "$t$, с", "Жадн."], rows, "rrrlrrrrrrr")
-
-
-def write_scaling_plot(sc: pd.DataFrame, path: Path, time_limit: float) -> None:
+    for t in sc.itertuples():
+        if t.greedy_feasible:
+            gtxt = num(t.greedy, 0) + f" ({num(100 * (t.greedy - t.objective) / t.objective, 0)}\\,\\%)"
+        else:
+            why = []
+            if t.greedy_unplaced:
+                why.append(f"не поставлено пар: {int(t.greedy_unplaced)}")
+            if isinstance(t.greedy_single_days, str) and t.greedy_single_days:
+                why.append("день с 1 парой")
+            gtxt = "недопуст.: " + ", ".join(why)
+        rows.append([str(t.groups), str(t.binaries), str(t.rows), t.status.replace("Time limit reached", "time limit").lower(),
+                     num(t.objective, 0), num(t.dual_bound, 1), num(100 * t.mip_gap, 1), num(t.lp, 2),
+                     num(100 * (t.objective - t.lp) / t.objective, 1), num(t.seconds, 1), gtxt])
+    table(RES / "tab_scale.tex", ["Групп", "Бинарн.", "Строк", "Статус", "MILP", "Нижн. гр.", "Зазор B\\&B, \\%",
+                                  "LP", "Инт. зазор, \\%", "$t$, с", "Жадная (зазор)"], rows, "rrrlrrrrrrl")
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax1 = plt.subplots(figsize=(6.4, 3.4))
     ax1.plot(sc.groups, sc.seconds, "o-", color="#1f4e79", label="время MILP, с")
-    ax1.axhline(time_limit, color="#1f4e79", ls=":", lw=0.8)
+    ax1.axhline(TL_EXP, color="#1f4e79", ls=":", lw=0.8)
     ax1.set_xlabel("число групп"); ax1.set_ylabel("время решения, с", color="#1f4e79")
     ax2 = ax1.twinx()
-    ax2.plot(sc.groups, 100 * (sc.objective - sc.lp) / sc.objective, "s--", color="#c55a11", label="разница с LP, %")
+    ax2.plot(sc.groups, 100 * (sc.objective - sc.lp) / sc.objective, "s--", color="#c55a11", label="интегральный зазор, %")
     ax2.plot(sc.groups, 100 * sc.mip_gap, "^-.", color="#7f7f7f", label="зазор B&B на момент остановки, %")
     ax2.set_ylabel("зазор, %", color="#c55a11")
     h1, l1 = ax1.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
     ax1.legend(h1 + h2, l1 + l2, fontsize=7.5, loc="upper left")
     ax1.set_xticks(sc.groups); ax1.grid(alpha=0.3)
-    fig.tight_layout()
-    fig.savefig(path)
+    fig.tight_layout(); fig.savefig(RES / "scaling.pdf")
     plt.close(fig)
+    feas = sc.greedy_feasible.astype(bool)
+    ok = sc[feas]
+    bad = sc[~feas]
+    Ms = Macros()
+    def ru_list(v):
+        v = [str(n) for n in v]
+        return v[0] if len(v) == 1 else ", ".join(v[:-1]) + " и " + v[-1]
+    Ms["ScaleGrOk"] = ru_list(ok.groups)
+    Ms["ScaleGrBad"] = ru_list(bad.groups)
+    gaps = 100 * (ok.greedy - ok.objective) / ok.objective
+    Ms["ScaleGrGapMin"] = num(float(gaps.min()), 0)
+    Ms["ScaleGrGapMax"] = num(float(gaps.max()), 0)
+    Ms.write(RES / "numbers_scale.tex")
 
 
 def main() -> None:
@@ -326,32 +364,20 @@ def main() -> None:
 
     # ---------- масштаб: время решения и зазор ----------
     sc = []
-    for n in [6, 8, 12, 16, 20]:
+    for n in SCALE_SIZES:
         gen = generate_data.generate(n)
         dn = from_frames(gen["courses"], gen["unavail"], gen["params"])
         mn, ixn = build(dn)
         rl_ = solve(mn, options=LP_OPTS, relax=True)
         r_ = solve(mn, log_file=str(RES / f"highs_scale_{n}.log"), options={**MIP_OPTS, "time_limit": TL_EXP})
-        gsched, gun, gmv, gsec = greedy.run(dn)
-        # стоимость жадного расписания — по тем же формулам, что и в проверке
-        gobj = 0.0
-        greedy_short_days = 0
-        for g in range(len(dn.groups)):
-            for dd in range(len(dn.days)):
-                sl = [t for k, ddd, t in gsched if dn.courses.group[k] == dn.groups[g] and ddd == dd]
-                gobj += greedy.day_cost(sl, dn)
-                if 0 < len(sl) < dn.min_per_day:
-                    greedy_short_days += 1
         sc.append({"groups": n, "binaries": int(mn.integer.sum()), "rows": mn.A.shape[0], "status": r_.status,
                    "objective": r_.objective, "dual_bound": r_.info["mip_dual_bound"], "mip_gap": r_.info["mip_gap"],
                    "nodes": r_.info["mip_nodes"], "seconds": r_.seconds, "lp": rl_.objective, "lp_seconds": rl_.seconds,
-                   "greedy": gobj, "greedy_unplaced": gun, "greedy_seconds": gsec,
-                   "greedy_short_days": greedy_short_days})
+                   **greedy_scale(dn)})
         print("scale", n, r_.status, r_.objective, round(r_.seconds, 1), flush=True)
     sc = pd.DataFrame(sc)
     sc.to_csv(RES / "scaling.csv", index=False)
-    write_scaling_table(sc, RES / "tab_scale.tex")
-    write_scaling_plot(sc, RES / "scaling.pdf", TL_EXP)
+    scale_outputs(sc)
 
     import highspy
     M["HighsVersion"] = highspy.Highs().version()
@@ -360,4 +386,15 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--greedy-scale" in sys.argv:
+        # пересчёт только жадной эвристики для готовой таблицы масштаба (MILP не перезапускается)
+        sc = pd.read_csv(RES / "scaling.csv")
+        for i, n in enumerate(sc.groups):
+            gen = generate_data.generate(int(n))
+            res = greedy_scale(from_frames(gen["courses"], gen["unavail"], gen["params"]))
+            for k, v in res.items():
+                sc.loc[i, k] = v
+        sc.to_csv(RES / "scaling.csv", index=False)
+        scale_outputs(sc)
+    else:
+        main()

@@ -56,7 +56,7 @@
     "title": "Стрессовый: спрос $+20\\,\\%$ и отказ дуг A1$\\to$B6, A4$\\to$B5",
     "status": "Infeasible",
     "cost": null,
-    "maxflow": 675.5999999999999,
+    "maxflow": 675.6,
     "total_demand": 722.4,
     "elastic_shortage": 46.79999999999997,
     "elastic_cost": 467177.999815,

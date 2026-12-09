@@ -8,11 +8,11 @@
     0.0,
     17.0
   ],
-  "time_s": 0.0004988330001651775,
+  "time_s": 0.00011200000153621659,
   "repaired_cost": 329340.0,
   "repair_paths": 2,
-  "repair_time_s": 6.137500167824328e-05,
+  "repair_time_s": 5.137500193086453e-05,
   "repaired_feasible": true,
   "lp_cost": 326930.0,
-  "lp_time_s": 0.006315790997177828
+  "lp_time_s": 0.0010693330004869495
 }
